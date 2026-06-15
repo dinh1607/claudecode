@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports & Analytics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: '#090A14',
+            primary: '#DF6B33',
+            'dark-card': '#111225',
+            'dark-border': '#1E2040',
+            'dark-input': '#161830',
+            'dark-muted': '#6B7094',
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    body { background-color: #090A14; }
+  </style>
+</head>
+<body class="h-full font-body text-gray-200 antialiased">
+  <div class="min-h-full px-4 py-8 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="mb-8">
+      <h1 class="font-heading text-2xl font-bold text-white sm:text-3xl">
+        Reports & Analytics
+      </h1>
+      <p class="mt-1 text-sm text-dark-muted">
+        E-commerce business performance overview
+      </p>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4 mb-8">
+      <!-- Revenue -->
+      <div class="rounded-xl border border-dark-border bg-dark-card p-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm text-dark-muted">Total Revenue</p>
+            <p class="mt-1 font-heading text-2xl font-bold text-white">$284,520</p>
+            <p class="mt-1 text-xs text-green-400 flex items-center gap-1">
+              <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+              +12.4% vs last month
+            </p>
+          </div>
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
+            <svg class="h-6 w-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+        </div>
+      </div>
+      <!-- Orders -->
+      <div class="rounded-xl border border-dark-border bg-dark-card p-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm text-dark-muted">Total Orders</p>
+            <p class="mt-1 font-heading text-2xl font-bold text-white">3,847</p>
+            <p class="mt-1 text-xs text-green-400 flex items-center gap-1">
+              <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+              +8.1% vs last month
+            </p>
+          </div>
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
+            <svg class="h-6 w-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </div>
+        </div>
+      </div>
+      <!-- Conversion Rate -->
+      <div class="rounded-xl border border-dark-border bg-dark-card p-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm text-dark-muted">Conversion Rate</p>
+            <p class="mt-1 font-heading text-2xl font-bold text-white">3.68%</p>
+            <p class="mt-1 text-xs text-red-400 flex items-center gap-1">
+              <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>
+              -0.3% vs last month
+            </p>
+          </div>
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
+            <svg class="h-6 w-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+        </div>
+      </div>
+      <!-- AOV -->
+      <div class="rounded-xl border border-dark-border bg-dark-card p-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm text-dark-muted">Avg. Order Value</p>
+            <p class="mt-1 font-heading text-2xl font-bold text-white">$73.96</p>
+            <p class="mt-1 text-xs text-green-400 flex items-center gap-1">
+              <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+              +4.2% vs last month
+            </p>
+          </div>
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
+            <svg class="h-6 w-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Row 1 -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 mb-8">
+      <!-- Revenue Trend -->
+      <div class="rounded-xl border border-dark-border bg-dark-card p-5">
+        <div class="mb-4 flex items-center justify-between">
+          <h2 class="font-heading text-lg font-bold text-white">Revenue Trend</h2>
+          <select id="revenuePeriod" class="rounded-lg border border-dark-border bg-dark-input px-3 py-1.5 text-xs text-gray-300 focus:border-primary focus:outline-none">
+            <option value="7">Last 7 days</option>
+            <option value="30" selected>Last 30 days</option>
+            <option value="90">Last 90 days</option>
+          </select>
+        </div>
+        <div class="relative" style="height: 260px;">
+          <canvas id="revenueChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Orders by Channel -->
+      <div class="rounded-xl border border-dark-border bg-dark-card p-5">
+        <div class="mb-4">
+          <h2 class="font-heading text-lg font-bold text-white">Orders by Channel</h2>
+        </div>
+        <div class="flex items-center gap-6">
+          <div class="relative" style="height: 260px; min-width: 180px;">
+            <canvas id="channelChart"></canvas>
+          </div>
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center gap-2">
+              <div class="h-2.5 w-2.5 rounded-full bg-[#DF6B33]"></div>
+              <span class="text-xs text-gray-400">Organic Search</span>
+              <span class="ml-auto text-xs font-semibold text-white">42%</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="h-2.5 w-2.5 rounded-full bg-[#4A90D9]"></div>
+              <span class="text-xs text-gray-400">Paid Ads</span>
+              <span class="ml-auto text-xs font-semibold text-white">28%</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="h-2.5 w-2.5 rounded-full bg-[#34A853]"></div>
+              <span class="text-xs text-gray-400">Social Media</span>
+              <span class="ml-auto text-xs font-semibold text-white">18%</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="h-2.5 w-2.5 rounded-full bg-[#FBBC05]"></div>
+              <span class="text-xs text-gray-400">Email</span>
+              <span class="ml-auto text-xs font-semibold text-white">8%</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="h-2.5 w-2.5 rounded-full bg-[#9B59B6]"></div>
+              <span class="text-xs text-gray-400">Direct</span>
+              <span class="ml-auto text-xs font-semibold text-white">4%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Row 2 -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3 mb-8">
+      <!-- Top Categories -->
+      <div class="rounded-xl border border-dark-border bg-dark-card p-5">
+        <div class="mb-4">
+          <h2 class="font-heading text-lg font-bold text-white">Top Categories</h2>
+        </div>
+        <div class="relative" style="height: 240px;">
+          <canvas id="categoryChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Customer Retention -->
+      <div class="rounded-xl border border-dark-border bg-dark-card p-5">
+        <div class="mb-4">
+          <h2 class="font-heading text-lg font-bold text-white">Customer Retention</h2>
+        </div>
+        <div class="relative" style="height: 240px;">
+          <canvas id="retentionChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Marketing ROI -->
+      <div class="rounded-xl border border-dark-border bg-dark-card p-5">
+        <div class="mb-4">
+          <h2 class="font-heading text-lg font-bold text-white">Marketing ROI</h2>
+        </div>
+        <div class="relative" style="height: 240px;">
+          <canvas id="roiChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tables -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 mb-8">
+      <!-- Top Products -->
+      <div class="rounded-xl border border-dark-border bg-dark-card overflow-hidden">
+        <div class="border-b border-dark-border px-5 py-4">
+          <h2 class="font-heading text-lg font-bold text-white">Top Selling Products</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-dark-border text-left text-xs text-dark-muted">
+                <th class="px-5 py-3 font-medium">Product</th>
+                <th class="px-5 py-3 font-medium text-right">Revenue</th>
+                <th class="px-5 py-3 font-medium text-right">Orders</th>
+                <th class="px-5 py-3 font-medium text-right">Trend</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-dark-border">
+              <tr class="text-gray-300">
+                <td class="px-5 py-3">
+                  <div class="flex items-center gap-2">
+                    <div class="h-8 w-8 flex-shrink-0 rounded-lg bg-dark-input"></div>
+                    Wireless Headphones Pro
+                  </div>
+                </td>
+                <td class="px-5 py-3 text-right font-medium text-white">$24,180</td>
+                <td class="px-5 py-3 text-right">620</td>
+                <td class="px-5 py-3 text-right text-green-400">+18.2%</td>
+              </tr>
+              <tr class="text-gray-300">
+                <td class="px-5 py-3">
+                  <div class="flex items-center gap-2">
+                    <div class="h-8 w-8 flex-shrink-0 rounded-lg bg-dark-input"></div>
+                    Smart Watch Series X
+                  </div>
+                </td>
+                <td class="px-5 py-3 text-right font-medium text-white">$21,340</td>
+                <td class="px-5 py-3 text-right">485</td>
+                <td class="px-5 py-3 text-right text-green-400">+12.7%</td>
+              </tr>
+              <tr class="text-gray-300">
+                <td class="px-5 py-3">
+                  <div class="flex items-center gap-2">
+                    <div class="h-8 w-8 flex-shrink-0 rounded-lg bg-dark-input"></div>
+                    USB-C Hub 7-in-1
+                  </div>
+                </td>
+                <td class="px-5 py-3 text-right font-medium text-white">$15,720</td>
+                <td class="px-5 py-3 text-right">392</td>
+                <td class="px-5 py-3 text-right text-green-400">+9.4%</td>
+              </tr>
+              <tr class="text-gray-300">
+                <td class="px-5 py-3">
+                  <div class="flex items-center gap-2">
+                    <div class="h-8 w-8 flex-shrink-0 rounded-lg bg-dark-input"></div>
+                    Portable Bluetooth Speaker
+                  </div>
+                </td>
+                <td class="px-5 py-3 text-right font-medium text-white">$12,850</td>
+                <td class="px-5 py-3 text-right">358</td>
+                <td class="px-5 py-3 text-right text-red-400">-3.1%</td>
+              </tr>
+              <tr class="text-gray-300">
+                <td class="px-5 py-3">
+                  <div class="flex items-center gap-2">
+                    <div class="h-8 w-8 flex-shrink-0 rounded-lg bg-dark-input"></div>
+                    Mechanical Keyboard RGB
+                  </div>
+                </td>
+                <td class="px-5 py-3 text-right font-medium text-white">$11,290</td>
+                <td class="px-5 py-3 text-right">298</td>
+                <td class="px-5 py-3 text-right text-green-400">+5.8%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Marketing Campaigns -->
+      <div class="rounded-xl border border-dark-border bg-dark-card overflow-hidden">
+        <div class="border-b border-dark-border px-5 py-4">
+          <h2 class="font-heading text-lg font-bold text-white">Marketing Campaigns</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-dark-border text-left text-xs text-dark-muted">
+                <th class="px-5 py-3 font-medium">Campaign</th>
+                <th class="px-5 py-3 font-medium text-right">Spent</th>
+                <th class="px-5 py-3 font-medium text-right">Revenue</th>
+                <th class="px-5 py-3 font-medium text-right">ROI</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-dark-border">
+              <tr class="text-gray-300">
+                <td class="px-5 py-3">Google Ads — Search</td>
+                <td class="px-5 py-3 text-right">$4,200</td>
+                <td class="px-5 py-3 text-right font-medium text-white">$18,640</td>
+                <td class="px-5 py-3 text-right font-semibold text-green-400">343%</td>
+              </tr>
+              <tr class="text-gray-300">
+                <td class="px-5 py-3">Facebook Ads — Retargeting</td>
+                <td class="px-5 py-3 text-right">$2,800</td>
+                <td class="px-5 py-3 text-right font-medium text-white">$11,340</td>
+                <td class="px-5 py-3 text-right font-semibold text-green-400">305%</td>
+              </tr>
+              <tr class="text-gray-300">
+                <td class="px-5 py-3">Email Newsletter</td>
+                <td class="px-5 py-3 text-right">$450</td>
+                <td class="px-5 py-3 text-right font-medium text-white">$8,920</td>
+                <td class="px-5 py-3 text-right font-semibold text-green-400">1882%</td>
+              </tr>
+              <tr class="text-gray-300">
+                <td class="px-5 py-3">Instagram Influencer</td>
+                <td class="px-5 py-3 text-right">$3,500</td>
+                <td class="px-5 py-3 text-right font-medium text-white">$9,840</td>
+                <td class="px-5 py-3 text-right font-semibold text-green-400">181%</td>
+              </tr>
+              <tr class="text-gray-300">
+                <td class="px-5 py-3">TikTok Short Video</td>
+                <td class="px-5 py-3 text-right">$2,100</td>
+                <td class="px-5 py-3 text-right font-medium text-white">$5,670</td>
+                <td class="px-5 py-3 text-right font-semibold text-green-400">170%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Business Summary Table -->
+    <div class="rounded-xl border border-dark-border bg-dark-card overflow-hidden mb-8">
+      <div class="border-b border-dark-border px-5 py-4">
+        <h2 class="font-heading text-lg font-bold text-white">Monthly Business Summary</h2>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-dark-border text-left text-xs text-dark-muted">
+              <th class="px-5 py-3 font-medium">Month</th>
+              <th class="px-5 py-3 font-medium text-right">Revenue</th>
+              <th class="px-5 py-3 font-medium text-right">Orders</th>
+              <th class="px-5 py-3 font-medium text-right">Customers</th>
+              <th class="px-5 py-3 font-medium text-right">AOV</th>
+              <th class="px-5 py-3 font-medium text-right">Conv. Rate</th>
+              <th class="px-5 py-3 font-medium text-right">Profit</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-dark-border">
+            <tr class="text-gray-300">
+              <td class="px-5 py-3 font-medium text-white">Jun 2025</td>
+              <td class="px-5 py-3 text-right">$253,140</td>
+              <td class="px-5 py-3 text-right">3,412</td>
+              <td class="px-5 py-3 text-right">2,891</td>
+              <td class="px-5 py-3 text-right">$74.19</td>
+              <td class="px-5 py-3 text-right">3.71%</td>
+              <td class="px-5 py-3 text-right text-green-400">$78,473</td>
+            </tr>
+            <tr class="text-gray-300">
+              <td class="px-5 py-3 font-medium text-white">May 2025</td>
+              <td class="px-5 py-3 text-right">$225,870</td>
+              <td class="px-5 py-3 text-right">3,158</td>
+              <td class="px-5 py-3 text-right">2,647</td>
+              <td class="px-5 py-3 text-right">$71.52</td>
+              <td class="px-5 py-3 text-right">3.82%</td>
+              <td class="px-5 py-3 text-right text-green-400">$70,019</td>
+            </tr>
+            <tr class="text-gray-300">
+              <td class="px-5 py-3 font-medium text-white">Apr 2025</td>
+              <td class="px-5 py-3 text-right">$248,320</td>
+              <td class="px-5 py-3 text-right">3,294</td>
+              <td class="px-5 py-3 text-right">2,780</td>
+              <td class="px-5 py-3 text-right">$75.38</td>
+              <td class="px-5 py-3 text-right">3.65%</td>
+              <td class="px-5 py-3 text-right text-green-400">$77,139</td>
+            </tr>
+            <tr class="text-gray-300">
+              <td class="px-5 py-3 font-medium text-white">Mar 2025</td>
+              <td class="px-5 py-3 text-right">$210,540</td>
+              <td class="px-5 py-3 text-right">2,892</td>
+              <td class="px-5 py-3 text-right">2,410</td>
+              <td class="px-5 py-3 text-right">$72.80</td>
+              <td class="px-5 py-3 text-right">3.58%</td>
+              <td class="px-5 py-3 text-right text-green-400">$64,067</td>
+            </tr>
+            <tr class="text-gray-300">
+              <td class="px-5 py-3 font-medium text-white">Feb 2025</td>
+              <td class="px-5 py-3 text-right">$189,230</td>
+              <td class="px-5 py-3 text-right">2,614</td>
+              <td class="px-5 py-3 text-right">2,175</td>
+              <td class="px-5 py-3 text-right">$72.39</td>
+              <td class="px-5 py-3 text-right">3.41%</td>
+              <td class="px-5 py-3 text-right text-green-400">$56,769</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Chart.js defaults
+    Chart.defaults.color = '#6B7094';
+    Chart.defaults.borderColor = '#1E2040';
+    Chart.defaults.font.family = 'Inter, sans-serif';
+
+    // Revenue Trend Chart
+    const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+    new Chart(revenueCtx, {
+      type: 'line',
+      data: {
+        labels: ['Jun 1','Jun 5','Jun 10','Jun 15','Jun 20','Jun 25','Jun 30'],
+        datasets: [{
+          label: 'Revenue ($)',
+          data: [8200, 9400, 7800, 11200, 10500, 12800, 13600],
+          borderColor: '#DF6B33',
+          backgroundColor: 'rgba(223, 107, 51, 0.08)',
+          borderWidth: 2,
+          fill: true,
+          tension: 0.4,
+          pointBackgroundColor: '#DF6B33',
+          pointBorderColor: '#090A14',
+          pointBorderWidth: 2,
+          pointRadius: 4,
+          pointHoverRadius: 6,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#111225',
+            borderColor: '#1E2040',
+            borderWidth: 1,
+            titleColor: '#E2E4F0',
+            bodyColor: '#6B7094',
+            padding: 10,
+            callbacks: {
+              label: ctx => '$' + ctx.raw.toLocaleString()
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { font: { size: 11 } }
+          },
+          y: {
+            grid: { color: '#1E2040' },
+            ticks: {
+              font: { size: 11 },
+              callback: v => '$' + (v / 1000).toFixed(0) + 'k'
+            }
+          }
+        }
+      }
+    });
+
+    // Orders by Channel (Doughnut)
+    const channelCtx = document.getElementById('channelChart').getContext('2d');
+    new Chart(channelCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Organic Search', 'Paid Ads', 'Social Media', 'Email', 'Direct'],
+        datasets: [{
+          data: [42, 28, 18, 8, 4],
+          backgroundColor: ['#DF6B33', '#4A90D9', '#34A853', '#FBBC05', '#9B59B6'],
+          borderWidth: 0,
+          hoverOffset: 6,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '68%',
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#111225',
+            borderColor: '#1E2040',
+            borderWidth: 1,
+            callbacks: {
+              label: ctx => ctx.label + ': ' + ctx.raw + '%'
+            }
+          }
+        }
+      }
+    });
+
+    // Top Categories (Bar)
+    const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+    new Chart(categoryCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Electronics', 'Accessories', 'Wearables', 'Audio', 'Storage'],
+        datasets: [{
+          label: 'Units Sold',
+          data: [1840, 1420, 980, 860, 540],
+          backgroundColor: [
+            'rgba(223, 107, 51, 0.85)',
+            'rgba(223, 107, 51, 0.65)',
+            'rgba(223, 107, 51, 0.50)',
+            'rgba(223, 107, 51, 0.38)',
+            'rgba(223, 107, 51, 0.25)',
+          ],
+          borderRadius: 6,
+          borderSkipped: false,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#111225',
+            borderColor: '#1E2040',
+            borderWidth: 1,
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { font: { size: 10 } }
+          },
+          y: {
+            grid: { color: '#1E2040' },
+            ticks: { font: { size: 10 } }
+          }
+        }
+      }
+    });
+
+    // Customer Retention (Line)
+    const retentionCtx = document.getElementById('retentionChart').getContext('2d');
+    new Chart(retentionCtx, {
+      type: 'line',
+      data: {
+        labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+        datasets: [
+          {
+            label: 'New Customers',
+            data: [420, 380, 510, 460],
+            borderColor: '#DF6B33',
+            backgroundColor: 'rgba(223, 107, 51, 0.1)',
+            borderWidth: 2,
+            fill: true,
+            tension: 0.4,
+            pointRadius: 3,
+          },
+          {
+            label: 'Returning Customers',
+            data: [280, 340, 390, 420],
+            borderColor: '#4A90D9',
+            backgroundColor: 'rgba(74, 144, 217, 0.1)',
+            borderWidth: 2,
+            fill: true,
+            tension: 0.4,
+            pointRadius: 3,
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { boxWidth: 10, padding: 16, font: { size: 11 } }
+          },
+          tooltip: {
+            backgroundColor: '#111225',
+            borderColor: '#1E2040',
+            borderWidth: 1,
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+          y: { grid: { color: '#1E2040' }, ticks: { font: { size: 10 } } }
+        }
+      }
+    });
+
+    // Marketing ROI (Horizontal Bar)
+    const roiCtx = document.getElementById('roiChart').getContext('2d');
+    new Chart(roiCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Email', 'Google Ads', 'Facebook', 'Instagram', 'TikTok'],
+        datasets: [{
+          label: 'ROI %',
+          data: [1882, 343, 305, 181, 170],
+          backgroundColor: [
+            'rgba(223, 107, 51, 0.90)',
+            'rgba(223, 107, 51, 0.60)',
+            'rgba(223, 107, 51, 0.50)',
+            'rgba(223, 107, 51, 0.40)',
+            'rgba(223, 107, 51, 0.30)',
+          ],
+          borderRadius: 6,
+          borderSkipped: false,
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#111225',
+            borderColor: '#1E2040',
+            borderWidth: 1,
+            callbacks: {
+              label: ctx => ctx.raw + '%'
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { color: '#1E2040' },
+            ticks: {
+              font: { size: 10 },
+              callback: v => v + '%'
+            }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { font: { size: 11 } }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
